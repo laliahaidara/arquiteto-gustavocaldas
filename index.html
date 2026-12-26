@@ -225,6 +225,9 @@ footer{background:var(--madeira-bg);color:var(--creme);border-top:3px solid var(
   nav{gap:6px;font-size:.8rem}nav a{padding:6px 8px}
   .anim .hero>.wrap,.hero .wrap{padding-top:104px}
 }
+#jMini{display:flex;gap:10px;overflow-x:auto;margin-top:16px}
+dialog #jMini img{width:120px;height:85px;flex:none;object-fit:cover;cursor:pointer;border-radius:8px}
+dialog #jImg{max-height:62vh;object-fit:contain;background:#fff}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -354,15 +357,24 @@ footer{background:var(--madeira-bg);color:var(--creme);border-top:3px solid var(
 <dialog id="janela">
   <button class="btn" onclick="janela.close()">Fechar</button>
   <img id="jImg" alt="">
-  <div class="txt"><h3 id="jTit"></h3><p id="jDesc"></p></div>
+  <div class="txt"><h3 id="jTit"></h3><p id="jDesc"></p><div id="jMini"></div></div>
 </dialog>
 
 <script>                                      
 const projetos = [
-  {titulo:"Casa dos Brises",     categoria:"arquitetura", ano:"2026", imagem:"imagens/projeto-1.jpg", descricao:"Descreva o projeto: local, área, desafio e solução."},
-  {titulo:"Casa de Pedra", categoria:"desenho",  ano:"2026", imagem:"imagens/projeto-2.jpg", descricao:"Descreva a técnica e o objetivo do desenho."},
-  {titulo:"Pátio Jardim", categoria:"arquitetura", ano:"2025", imagem:"imagens/projeto-3.jpg", descricao:"Descreva o antes, o depois e as decisões do projeto."},
-  {titulo:"Pavilhão", categoria:"desenho",    ano:"2025", imagem:"imagens/projeto-4.jpg", descricao:"Descreva a série de desenhos."}
+  {titulo:"Cozinha integrada · AP 613", categoria:"arquitetura", ano:"", imagem:"imagens/cozinha-1.jpg",
+   fotos:["imagens/cozinha-1.jpg", "imagens/cozinha-2.jpg", "imagens/cozinha-3.jpg", "imagens/cozinha-4.jpg"],
+   descricao:"Projeto de interiores de cozinha e área de serviço, com marcenaria planejada, revestimento geométrico e iluminação no forro."},
+  {titulo:"Detalhamento de marcenaria", categoria:"desenho", ano:"", imagem:"imagens/marcenaria-1.jpg",
+   fotos:["imagens/marcenaria-1.jpg", "imagens/marcenaria-2.jpg", "imagens/marcenaria-3.jpg"],
+   descricao:"Vistas cotadas dos armários da cozinha e da área de serviço."},
+
+  /* PRÓXIMOS PROJETOS: salve as imagens na pasta "imagens" e apague as duas barras // da linha */
+  // {titulo:"Sala de estar · Asa Sul", categoria:"arquitetura", ano:"2025", imagem:"imagens/sala-asasul-1.jpg", fotos:["imagens/sala-asasul-1.jpg","imagens/sala-asasul-2.jpg"], descricao:"Marcenaria de sala: rack, buffet e aparadores."},
+  // {titulo:"Cozinha com adega", categoria:"arquitetura", ano:"2025", imagem:"imagens/adega-1.jpg", fotos:["imagens/adega-1.jpg","imagens/adega-2.jpg"], descricao:"Cozinha planejada com adega e porta de correr em vidro."},
+  // {titulo:"Cozinha e área de serviço", categoria:"arquitetura", ano:"2025", imagem:"imagens/servico-1.jpg", fotos:["imagens/servico-1.jpg","imagens/servico-2.jpg"], descricao:"Bancadas e armários sob medida, com revestimento em tijolinho."},
+  // {titulo:"Apartamento 106", categoria:"arquitetura", ano:"2025", imagem:"imagens/ap106-1.jpg", fotos:["imagens/ap106-1.jpg","imagens/ap106-2.jpg"], descricao:"Sala, cozinha, suíte, quarto e banheiros."},
+  // {titulo:"Sala e cozinha integradas", categoria:"arquitetura", ano:"2025", imagem:"imagens/sala-cozinha-1.jpg", fotos:["imagens/sala-cozinha-1.jpg","imagens/sala-cozinha-2.jpg"], descricao:"Integração de sala e cozinha."},
 ];
 const grade = document.getElementById("grade");
 let medir = () => {};
@@ -371,8 +383,17 @@ function mostrar(filtro){
   projetos.filter(p => filtro === "todos" || p.categoria === filtro).forEach(p => {
     const c = document.createElement("button");
     c.className = "card";
-    c.innerHTML = `<div class="thumb"><img src="${p.imagem}" alt="${p.titulo}" loading="lazy"></div><h3>${p.titulo}</h3><span>${p.categoria[0].toUpperCase()+p.categoria.slice(1)} · ${p.ano}</span>`;
-    c.onclick = () => { jImg.src=p.imagem; jImg.alt=p.titulo; jTit.textContent=p.titulo; jDesc.textContent=p.descricao; janela.showModal(); };
+    c.innerHTML = `<div class="thumb"><img src="${p.imagem}" alt="${p.titulo}" loading="lazy"></div><h3>${p.titulo}</h3><span>${p.categoria[0].toUpperCase()+p.categoria.slice(1)} ${p.ano ? " · "+p.ano : ""}</span>`;
+    c.onclick = () => {
+      jImg.src=p.imagem; jImg.alt=p.titulo; jTit.textContent=p.titulo; jDesc.textContent=p.descricao;
+      jMini.innerHTML = "";
+      (p.fotos || []).forEach((f,i) => {
+        const m = document.createElement("img");
+        m.src = f; m.alt = "Imagem " + (i+1); m.onclick = () => jImg.src = f;
+        jMini.appendChild(m);
+      });
+      janela.showModal(); janela.scrollTop = 0;
+    };
     grade.appendChild(c);
   });
   medir();
