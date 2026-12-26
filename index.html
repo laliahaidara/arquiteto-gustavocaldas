@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustavo Caldas · Arquitetura e Desenho</title>
+<meta name="description" content="Portfólio de Gustavo Caldas, arquitetura e desenho em Brasília-DF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+.carimbo i{display:block;font-size:19px;margin-bottom:12px}
+<style>
+/* ===== CORES: troque aqui ===== */
+:root{
+  --verde:#17403a; --verde-medio:#006a47; --oliva:#5c6b08; --verde-claro:#aed6c8;
+  --bordo:#5a0f1f; --borgonha:#800e2e; --papel:#f2efe7; --tinta:#14201d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+header{position:fixed;inset:0 0 auto;z-index:10;background:rgba(23,64,58,.94);backdrop-filter:blur(10px);color:var(--papel)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+.marca{font-family:Outfit,system-ui,sans-serif;font-weight:800}
+nav{display:flex;gap:26px;font-size:.9rem}
+nav a:hover{color:var(--verde-claro)}
+.hero{min-height:100svh;background:var(--verde);color:var(--papel);display:grid;align-items:center;position:relative;padding:100px 0 60px;
+  background-image:linear-gradient(rgba(174,214,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(174,214,200,.07) 1px,transparent 1px);background-size:48px 48px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--verde-claro)}
+.hero p{max-width:440px;margin:26px 0 34px;font-weight:300;font-size:1.1rem}
+.btn{display:inline-block;padding:14px 28px;background:var(--borgonha);color:#fff;font-weight:600;border:0;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--bordo);transform:translateY(-2px)}
+.hero svg{width:100%;height:auto;stroke:var(--verde-claro);fill:none;stroke-width:1.4}
+.hero svg .l{stroke-dasharray:1;stroke-dashoffset:1;animation:traco 2.4s .2s forwards ease}
+@keyframes traco{to{stroke-dashoffset:0}}
+section{padding:110px 0}
+.titulo{display:flex;align-items:flex-end;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+.titulo h2{font-size:clamp(2rem,4.5vw,3.4rem);color:var(--bordo)}
+.cota{flex:1;min-width:80px;height:12px;margin-bottom:10px;border-inline:1px solid var(--borgonha);background:linear-gradient(var(--borgonha),var(--borgonha)) center/100% 1px no-repeat}
+.filtros{display:flex;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+.filtros button{font:600 .9rem Manrope;padding:9px 20px;background:none;border:1px solid var(--verde);color:var(--verde);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--verde);color:var(--papel)}
+.grade{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.card{grid-column:span 5;cursor:pointer;background:none;border:0;text-align:left;font:inherit;color:inherit}
+.card:nth-child(4n+1),.card:nth-child(4n){grid-column:span 7}
+.thumb{height:360px;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover img{transform:scale(1.06)}
+.card h3{font-size:1.35rem;margin-top:14px}
+.card span{font-size:.85rem;color:var(--borgonha)}
+.sobre{background:var(--bordo);color:var(--papel)}
+.sobre h2{color:var(--papel)}
+.sobre .cota{border-color:var(--verde-claro);background-image:linear-gradient(var(--verde-claro),var(--verde-claro))}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.duas>div>p{font-size:1.15rem;font-weight:300}
+.servicos{list-style:none}
+.servicos li{padding:18px 0;border-bottom:1px solid rgba(242,239,231,.25)}
+.servicos b{font-family:Outfit,system-ui,sans-serif;font-size:1.2rem;display:block}
+.carimbo{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--verde)}
+.carimbo a{padding:28px;border-right:1.5px solid var(--verde);transition:.25s;overflow-wrap:anywhere}
+.carimbo a:last-child{border:0}
+.carimbo a:hover{background:var(--verde);color:var(--papel)}
+.carimbo small{display:block;color:var(--borgonha);margin-bottom:8px}
+.carimbo a:hover small{color:var(--verde-claro)}
+.carimbo strong{font-family:Outfit,system-ui,sans-serif;font-size:1.15rem}
+footer{background:var(--verde);color:var(--verde-claro);padding:26px 0;font-size:.85rem}
+dialog{margin:auto;width:min(900px,94vw);max-height:90vh;border:0;background:var(--papel);color:var(--tinta)}
+dialog::backdrop{background:rgba(20,32,29,.85)}
+dialog img{width:100%;display:block}
+dialog .txt{padding:24px}
+dialog button{position:sticky;top:12px;float:right;margin:12px 12px -60px 0;z-index:2}
+@media(max-width:800px){
+  nav{gap:14px;font-size:.8rem}.marca{font-size:.85rem}
+  .hero .wrap,.duas{grid-template-columns:1fr}
+  .card,.card:nth-child(n){grid-column:1/-1}
+  .thumb{height:260px}
+  .carimbo{grid-template-columns:1fr}.carimbo a{border-right:0;border-bottom:1.5px solid var(--verde)}
+}
+
+/* ===== ANIMAÇÕES DE ROLAGEM ===== */
+html,body{overflow-x:clip}
+#barra{position:fixed;left:0;top:0;height:4px;width:100%;background:#c01f4a;z-index:20;transform-origin:left;transform:scaleX(0)}
+.anim .hero{display:block;min-height:260svh;padding:0}
+.anim .hero>.wrap{position:sticky;top:0;height:100svh;padding-top:64px;align-content:center}
+.anim .hero svg .l{animation:none}
+.faixa{overflow:hidden;background:var(--borgonha);color:var(--papel);padding:18px 0;transform:rotate(-3deg) scale(1.05);margin:-30px 0;position:relative;z-index:2}
+.faixa.b{background:var(--verde-medio);transform:rotate(2deg) scale(1.05)}
+.faixa div{white-space:nowrap;font:800 clamp(2.4rem,7vw,6rem)/1.1 Outfit,system-ui,sans-serif;text-transform:uppercase;width:max-content;will-change:transform}
+.anim #projetos{padding:0}
+.anim #projetos .palco{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:64px}
+.anim #projetos .wrap{width:100%}
+.anim #projetos .titulo{margin-bottom:16px}
+.anim #projetos .filtros{margin-bottom:20px}
+.anim .grade{display:flex;width:max-content;gap:32px;padding:0 max(24px,calc((100vw - 1152px)/2));will-change:transform}
+.anim .card,.anim .card:nth-child(n){flex:none;width:min(640px,80vw)}
+.anim .thumb{height:min(43svh,420px)}
+.anim .r{opacity:0;transform:translateY(70px) rotate(2deg);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.anim .servicos .r{transform:translateX(120px)}
+.anim .carimbo.r{transform:scale(.8)}
+.anim .r.on{opacity:1;transform:none}
+.anim #frase span{opacity:.15;transition:opacity .25s}
+.anim #frase span.on{opacity:1}
+.sobre{padding-top:160px}
+
+
+/* ===== TEMA MODERNO: madeira, verde e vermelho ===== */
+:root{--mata:#1d3b2c;--vinho:#7a1a28;--creme:#f4ede2;--areia:#e6dac8;--mel:#d9a873;--madeira-bg:url("imagens/madeira.jpg")}
+body{background:var(--creme);color:var(--tinta)}
+header{background:var(--madeira-bg);border-bottom:3px solid var(--vinho);color:var(--creme)}
+nav a:hover{color:var(--mel)}
+.tag,figcaption{font-family:Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-weight:600;color:var(--mel)}
+.tag{font-size:.75rem;margin-bottom:18px}
+.hero{background:var(--mata);color:var(--creme)}
+.hero .wrap{position:relative}
+/* painel de madeira atrás da foto */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:calc(50% - 50vw);width:36vw;background:var(--madeira-bg);border-left:8px solid var(--vinho)}
+.hero .wrap{z-index:1}
+.hero h1{font-size:clamp(2.5rem,6vw,5.2rem)}
+.hero h1 em{color:var(--mel);-webkit-text-stroke:0;font-weight:500}
+.foto{justify-self:center;width:100%;max-width:440px;text-align:center}
+.hero .foto svg{width:100%;max-height:64svh;stroke:none;overflow:visible;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.foto .b1{fill:#3f6b4f}.foto .b2{fill:var(--creme)}
+.foto .aviso{fill:#fff;font:600 18px Manrope,system-ui,sans-serif}
+.foto .orbita{display:none}
+figcaption{font-size:.7rem;color:var(--creme);margin-top:14px}
+.btn{background:var(--vinho);border-radius:40px}
+.btn:hover{background:#96232f}
+.titulo h2{color:var(--mata)}.sobre h2{color:var(--creme)}
+.cota{border:0;height:3px;background:linear-gradient(90deg,var(--vinho),#8a5430)}
+.filtros button{border-radius:40px;border-color:var(--mata);color:var(--mata)}
+.filtros button[aria-pressed=true]{background:var(--mata);color:var(--creme)}
+.thumb{border-radius:16px;border-bottom:10px solid #8a5430}
+.card span{color:var(--vinho)}
+.faixa{background:var(--vinho);color:var(--creme)}
+.faixa.b{background:var(--madeira-bg);color:var(--creme)}
+.sobre{background:var(--mata);color:var(--creme)}
+.sobre .cota{background:var(--mel)}
+.servicos li{padding:20px 24px;margin-bottom:12px;background:rgba(244,237,226,.08);border:0;border-left:6px solid var(--vinho);border-radius:0 14px 14px 0}
+.carimbo{border:0;gap:16px}
+.carimbo a{border:0;border-radius:16px;background:var(--mata);color:var(--creme)}
+.carimbo a:nth-child(2){background:var(--vinho)}
+.carimbo a:nth-child(3){background:var(--madeira-bg)}
+.carimbo small,.carimbo a:hover small{color:var(--mel)}
+.carimbo a:hover{filter:brightness(1.18);color:#fff}
+footer{background:var(--madeira-bg);color:var(--creme);border-top:3px solid var(--vinho)}
+@media(max-width:800px){
+  .carimbo a{border:0}
+  .hero .wrap::before{width:100vw;top:auto;height:36%;border-left:0;border-top:6px solid var(--vinho)}
+  .anim .hero>.wrap{gap:14px;align-content:center}
+  .hero h1{font-size:2.3rem}.hero p{font-size:.95rem;margin:12px 0 16px}.tag{font-size:.62rem;margin-bottom:8px}
+  .hero .foto svg{max-height:30svh}figcaption{display:none}
+}
+
+/* ===== CAMADA EXTRA ===== */
+.hero{background:linear-gradient(90deg,rgba(29,59,44,.97) 35%,rgba(29,59,44,.72) 65%,rgba(29,59,44,.35)),url("imagens/capa.jpg") center/cover}
+.hero .wrap::before{display:none}
+.gigante{position:absolute;left:0;bottom:1svh;white-space:nowrap;font:700 clamp(5rem,15vw,13rem)/1 Outfit,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(217,168,115,.55);pointer-events:none;z-index:-1;will-change:transform}
+.intro{margin:-24px 0 28px;font-size:1.1rem}
+.comparar{position:relative;aspect-ratio:5/3;border:14px solid transparent;background:var(--madeira-bg);border-radius:22px;box-shadow:0 30px 60px rgba(40,20,10,.3);--c:50%}
+.comparar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparar .cima{clip-path:inset(0 calc(100% - var(--c)) 0 0)}
+.comparar i{position:absolute;top:0;bottom:0;left:var(--c);width:4px;margin-left:-2px;background:var(--vinho)}
+.comparar i::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;font:700 20px/1 sans-serif;font-style:normal}
+.comparar b{position:absolute;bottom:16px;padding:6px 16px;border-radius:30px;background:var(--mata);color:var(--creme);font-size:.85rem}
+.comparar .e{left:16px}.comparar .d{right:16px}
+.comparar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comparar:focus-within{outline:3px solid var(--vinho);outline-offset:16px}
+#etapas{background:var(--areia)}
+.etapa{position:sticky;display:flex;gap:40px;align-items:center;min-height:300px;padding:44px;margin-bottom:12vh;border-radius:28px;color:var(--creme);box-shadow:0 -12px 30px rgba(40,20,10,.25)}
+.etapa span{font:700 clamp(4rem,12vw,10rem)/1 Outfit,system-ui,sans-serif;color:transparent;-webkit-text-stroke:2px var(--mel)}
+.etapa h3{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:10px}
+.etapa p{max-width:440px;font-size:1.1rem}
+.e1{top:100px;background:var(--mata)}.e2{top:124px;background:var(--vinho)}.e3{top:148px;background:var(--madeira-bg)}.e4{top:172px;background:#2f5440;margin-bottom:0}
+@media(max-width:800px){
+  .hero{background:linear-gradient(rgba(29,59,44,.95),rgba(29,59,44,.75)),url("imagens/capa.jpg") center/cover}
+  nav{gap:9px;font-size:.72rem}.marca{font-size:.75rem}header .wrap{padding:0 14px;gap:8px}
+  .gigante{display:none}
+  .comparar{aspect-ratio:4/5;border-width:8px}
+  .etapa{flex-direction:column;align-items:flex-start;gap:8px;padding:28px;min-height:280px}
+}
+.hero,.anim .hero{background:var(--mata);overflow:clip}
+.fundo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,59,44,.96) 35%,rgba(29,59,44,.65) 65%,rgba(29,59,44,.2)),url("imagens/capa.jpg") center/cover}
+.anim .fundo{position:sticky;display:block;top:0;bottom:auto;height:100svh;margin-bottom:-100svh}
+.comparar{width:min(100%,108svh);margin:auto}
+@media(max-width:800px){.fundo{background:linear-gradient(rgba(29,59,44,.94),rgba(29,59,44,.68)),url("imagens/capa.jpg") center/cover}.comparar{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<header><div class="wrap">
+  <a class="marca" href="#inicio">GUSTAVO CALDAS</a>
+  <nav><a href="#projetos">Projetos</a><a href="#etapas">Processo</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+</div></header>
+
+<div class="hero" id="inicio"><div class="fundo"></div><div class="wrap">
+  <div class="gigante" aria-hidden="true">GUSTAVO CALDAS</div>
+  <div>
+    <div class="tag">Arquitetura e desenho · Brasília-DF</div>
+    <h1>Do traço<br>ao espaço <em>construído</em></h1>
+    <p>Arquitetura e desenho para transformar ideias em projetos claros, bonitos e possíveis de construir.</p>
+    <a class="btn" href="#projetos">Ver projetos</a>
+  </div>
+  <figure class="foto">
+    <svg viewBox="0 0 400 480">
+      <defs><clipPath id="forma"><path d="M235 92C318 92 342 170 350 252C358 318 390 350 360 405C330 458 245 462 190 430C118 390 108 330 138 276C168 224 150 92 235 92Z"/></clipPath></defs>
+      <path class="b1" d="M118 14C230 8 262 110 330 160C400 214 406 350 348 420C290 492 130 488 62 420C-6 352 30 280 46 205C60 136 20 20 118 14Z"/>
+      <path class="b2" d="M205 62C300 52 352 130 340 210L150 380C74 320 140 250 116 190C92 130 130 70 205 62Z"/>
+      <g clip-path="url(#forma)">
+        <rect width="400" height="480" fill="#800e2e"/>
+        <text x="240" y="265" text-anchor="middle" class="aviso">FOTO DO GUSTAVO</text>
+        <image href="imagens/gustavo.jpg" onerror="this.remove()" x="100" y="80" width="280" height="380" preserveAspectRatio="xMidYMid slice"/>
+      </g>
+      <ellipse class="orbita" cx="200" cy="250" rx="192" ry="222"/>
+    </svg>
+    <figcaption>Gustavo Caldas · Brasília-DF</figcaption>
+  </figure>
+</div></div>
+
+<main>
+<div class="faixa" data-v="-1"><div>Arquitetura ✦ Desenho ✦ Brasília ✦ Madeira ✦ Arquitetura ✦ Desenho ✦ Brasília ✦ Madeira</div></div>
+<section id="projetos"><div class="palco"><div class="wrap">
+  <div class="titulo"><h2>Projetos</h2><div class="cota"></div></div>
+  <div class="filtros">
+    <button data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="arquitetura" aria-pressed="false">Arquitetura</button>
+    <button data-f="desenho" aria-pressed="false">Desenho</button>
+  </div>
+  </div>
+  <div class="grade" id="grade"></div>
+</div></section>
+<div class="faixa b" data-v="1"><div>Croquis ✦ Reformas ✦ Maquetes ✦ 3D ✦ Croquis ✦ Reformas ✦ Maquetes ✦ 3D</div></div>
+
+<section id="croqui"><div class="wrap">
+  <div class="titulo"><h2>Do croqui à obra</h2><div class="cota"></div></div>
+  <p class="intro">Arraste para ver o traço virar espaço.</p>
+  <div class="comparar" id="comparar">
+    <img src="imagens/capa.jpg" alt="Ambiente finalizado">
+    <img class="cima" src="imagens/croqui.jpg" alt="Croqui do ambiente">
+    <i></i><b class="e">Croqui</b><b class="d">Projeto</b>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar croqui e projeto">
+  </div>
+</div></section>
+
+<section id="etapas"><div class="wrap">
+  <div class="titulo"><h2>Como trabalho</h2><div class="cota"></div></div>
+  <div class="etapa e1"><span>01</span><div><h3>Conversa</h3><p>Entender a rotina, o terreno, o orçamento e o que você sonha para o espaço.</p></div></div>
+  <div class="etapa e2"><span>02</span><div><h3>Croqui</h3><p>Primeiros traços e estudo de layout para testar ideias rapidamente.</p></div></div>
+  <div class="etapa e3"><span>03</span><div><h3>Projeto</h3><p>Plantas, cortes, fachadas, materiais e imagens do resultado.</p></div></div>
+  <div class="etapa e4"><span>04</span><div><h3>Obra</h3><p>Detalhamento e acompanhamento para o desenho sair do papel.</p></div></div>
+</div></section>
+
+<section class="sobre" id="sobre">
+<style>
+.s2{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}
+.s2 #frase{font:500 clamp(1.5rem,3vw,2.3rem)/1.35 Outfit,system-ui,sans-serif}
+.s2-ficha{background:var(--creme);color:var(--mata);border:12px solid transparent;background-clip:padding-box;outline:2px solid var(--mel);rotate:3deg;transition:rotate .4s;box-shadow:0 30px 50px rgba(0,0,0,.35)}
+.s2-ficha:hover{rotate:0deg}
+.s2-ficha h3{padding:18px;background:var(--madeira-bg);color:var(--creme)}
+.s2-ficha dl div{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px dashed var(--vinho)}
+.s2-ficha dt{color:var(--vinho);font-weight:600}
+.s2-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.s2-card{padding:30px;border-radius:120px 120px 16px 16px;text-align:center;background:var(--vinho);transition:translate .3s,opacity .7s,transform .9s}
+.s2-card:nth-child(2){background:var(--madeira-bg)}
+.s2-card:nth-child(3){background:var(--creme);color:var(--mata)}
+.s2-card:hover{translate:0 -12px}
+.s2-card i{font-size:42px;color:var(--mel);margin:14px 0 18px}
+.s2-card h3{margin-bottom:8px}
+@media(max-width:800px){.s2,.s2-cards{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="titulo"><h2>Sobre</h2><div class="cota"></div></div>
+  <div class="s2">
+    <p id="frase">De Brasília, cidade que nasceu de um traço. Escreva aqui a formação, o tempo de experiência e o que o Gustavo gosta de projetar.</p>
+    <div class="s2-ficha r">
+      <h3>Gustavo Caldas</h3>
+      <dl>
+        <div><dt>Cidade</dt><dd>Brasília-DF</dd></div>
+        <div><dt>Atuação</dt><dd>Arquitetura e desenho</dd></div>
+        <div><dt>Formação</dt><dd>preencher</dd></div>
+        <div><dt>Programas</dt><dd>preencher</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="s2-cards">
+    <div class="s2-card r"><i class="fa-solid fa-compass-drafting"></i><h3>Projeto arquitetônico</h3><p>Residências, reformas e espaços comerciais.</p></div>
+    <div class="s2-card r"><i class="fa-solid fa-ruler-combined"></i><h3>Desenho técnico</h3><p>Plantas, cortes, fachadas e detalhamentos.</p></div>
+    <div class="s2-card r"><i class="fa-solid fa-cube"></i><h3>Visualização</h3><p>Croquis, maquetes e imagens 3D.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="contato"><div class="wrap">
+  <div class="titulo"><h2>Vamos conversar</h2><div class="cota"></div></div>
+  <!-- troque e-mail, telefone e usuário -->
+  <div class="carimbo r">
+    <a href="mailto:seuemail@exemplo.com">
+    <i class="fa-solid fa-envelope" style="font-size:40px"></i>
+    <small>E-mail</small><strong>seuemail@exemplo.com</strong></a>
+    <a href="https://wa.me/5561999999999" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp" style="font-size:40px"></i>
+    <small>WhatsApp</small><strong>(61) 99999-9999</strong></a>
+    <a href="https://instagram.com/seuusuario" target="_blank" rel="noopener">
+    <i class="fa-brands fa-instagram" style="font-size:40px"></i>
+  <small>Instagram</small><strong>@seuusuario</strong></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="ano"></span> Gustavo Caldas · Arquitetura e Desenho · Brasília-DF</div></footer>
+
+<dialog id="janela">
+  <button class="btn" onclick="janela.close()">Fechar</button>
+  <img id="jImg" alt="">
+  <div class="txt"><h3 id="jTit"></h3><p id="jDesc"></p></div>
+</dialog>
+
+<script>                                      
+const projetos = [
+  {titulo:"Casa dos Brises",     categoria:"arquitetura", ano:"2026", imagem:"imagens/projeto-1.jpg", descricao:"Descreva o projeto: local, área, desafio e solução."},
+  {titulo:"Casa de Pedra", categoria:"desenho",  ano:"2026", imagem:"imagens/projeto-2.jpg", descricao:"Descreva a técnica e o objetivo do desenho."},
+  {titulo:"Pátio Jardim", categoria:"arquitetura", ano:"2025", imagem:"imagens/projeto-3.jpg", descricao:"Descreva o antes, o depois e as decisões do projeto."},
+  {titulo:"Pavilhão", categoria:"desenho",    ano:"2025", imagem:"imagens/projeto-4.jpg", descricao:"Descreva a série de desenhos."}
+];
+const grade = document.getElementById("grade");
+let medir = () => {};
+function mostrar(filtro){
+  grade.innerHTML = "";
+  projetos.filter(p => filtro === "todos" || p.categoria === filtro).forEach(p => {
+    const c = document.createElement("button");
+    c.className = "card";
+    c.innerHTML = `<div class="thumb"><img src="${p.imagem}" alt="${p.titulo}" loading="lazy"></div><h3>${p.titulo}</h3><span>${p.categoria[0].toUpperCase()+p.categoria.slice(1)} · ${p.ano}</span>`;
+    c.onclick = () => { jImg.src=p.imagem; jImg.alt=p.titulo; jTit.textContent=p.titulo; jDesc.textContent=p.descricao; janela.showModal(); };
+    grade.appendChild(c);
+  });
+  medir();
+}
+document.querySelectorAll(".filtros button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  mostrar(b.dataset.f);
+});
+const comparar = document.getElementById("comparar");
+comparar.querySelector("input").oninput = e => comparar.style.setProperty("--c", e.target.value + "%");
+janela.onclick = e => { if(e.target === janela) janela.close(); };
+document.getElementById("ano").textContent = new Date().getFullYear();
+mostrar("todos");
+
+/* ===== MOVIMENTO NA ROLAGEM ===== */
+const animar = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(animar){
+  document.documentElement.classList.add("anim");
+  const $ = s => document.querySelector(s), lim = v => Math.min(1, Math.max(0, v));
+  const hero=$(".hero"), h1=$(".hero h1"), desenho=$(".hero .foto"),
+        sec=$("#projetos"), frase=$("#frase");
+  frase.innerHTML = frase.textContent.split(" ").map(w=>`<span>${w}</span>`).join(" ");
+  const palavras = frase.querySelectorAll("span");
+  const obs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), {threshold:.15});
+  document.querySelectorAll(".r").forEach(el => obs.observe(el));
+  let sobra = 0;
+  medir = () => {   // altura da seção = quanto os projetos precisam andar para o lado
+    sobra = Math.max(0, grade.scrollWidth - innerWidth);
+    sec.style.height = (innerHeight + sobra) + "px";
+    quadro();
+  };
+  function quadro(){
+    const y = scrollY, vh = innerHeight;
+    $("#barra").style.transform = `scaleX(${lim(y/(document.body.scrollHeight-vh))})`;
+    const p = lim(y/(hero.offsetHeight-vh));
+    desenho.style.transform = `translateY(${p*-20}px) scale(${1+p*(innerWidth<800?.05:.18)}) rotate(${p*-4}deg)`;
+    h1.style.transform = `translateX(${p*(innerWidth<800?0:60)}px)`;
+    hero.style.backgroundPosition = `${y*.2}px ${y*.4}px`;
+    const andou = Math.min(sobra, Math.max(0, -sec.getBoundingClientRect().top));
+    grade.style.transform = `translateX(${-andou}px)`;
+    grade.querySelectorAll("img").forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      img.style.translate = `${(r.left + r.width/2 - innerWidth/2) * -.05}px 0`;
+      img.style.scale = 1.15;
+    });
+    document.querySelectorAll(".faixa").forEach(f => {
+      const d = f.firstElementChild, v = +f.dataset.v;
+      const t = (vh - f.getBoundingClientRect().top) * .6;
+      d.style.transform = `translateX(${v<0 ? -t*.8 : t*.8 - d.offsetWidth*.5}px)`;
+    });
+    $(".gigante").style.transform = `translateX(${-p*45}%)`;
+    const q = lim((vh*.85 - frase.getBoundingClientRect().top) / (vh*.5));
+    palavras.forEach((s,i) => s.classList.toggle("on", i < q*palavras.length));
+  }
+  let pedido = false;
+  addEventListener("scroll", () => { if(!pedido){ pedido = true; requestAnimationFrame(() => { pedido=false; quadro(); }); } }, {passive:true});
+  addEventListener("resize", medir);
+  medir();
+}
+</script>
+</body>
+</html>
