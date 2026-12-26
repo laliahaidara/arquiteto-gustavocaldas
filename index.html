@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-.carimbo i{display:block;font-size:19px;margin-bottom:12px}
 <style>
 /* ===== CORES: troque aqui ===== */
 :root{
@@ -24,7 +23,7 @@ a{color:inherit;text-decoration:none}
 header{position:fixed;inset:0 0 auto;z-index:10;background:rgba(23,64,58,.94);backdrop-filter:blur(10px);color:var(--papel)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
 .marca{font-family:Outfit,system-ui,sans-serif;font-weight:800}
-nav{display:flex;gap:26px;font-size:.9rem}
+nav{display:flex;gap:26px;font-size:1.2rem}
 nav a:hover{color:var(--verde-claro)}
 .hero{min-height:100svh;background:var(--verde);color:var(--papel);display:grid;align-items:center;position:relative;padding:100px 0 60px;
   background-image:linear-gradient(rgba(174,214,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(174,214,200,.07) 1px,transparent 1px);background-size:48px 48px}
@@ -74,7 +73,7 @@ dialog img{width:100%;display:block}
 dialog .txt{padding:24px}
 dialog button{position:sticky;top:12px;float:right;margin:12px 12px -60px 0;z-index:2}
 @media(max-width:800px){
-  nav{gap:14px;font-size:.8rem}.marca{font-size:.85rem}
+  nav{gap:14px;font-size:1.5rem}.marca{font-size:1.5rem}
   .hero .wrap,.duas{grid-template-columns:1fr}
   .card,.card:nth-child(n){grid-column:1/-1}
   .thumb{height:260px}
@@ -177,7 +176,7 @@ footer{background:var(--madeira-bg);color:var(--creme);border-top:3px solid var(
 .e1{top:100px;background:var(--mata)}.e2{top:124px;background:var(--vinho)}.e3{top:148px;background:var(--madeira-bg)}.e4{top:172px;background:#2f5440;margin-bottom:0}
 @media(max-width:800px){
   .hero{background:linear-gradient(rgba(29,59,44,.95),rgba(29,59,44,.75)),url("imagens/capa.jpg") center/cover}
-  nav{gap:9px;font-size:.72rem}.marca{font-size:.75rem}header .wrap{padding:0 14px;gap:8px}
+  nav{gap:9px;font-size:.95rem}.marca{font-size:.95rem}header .wrap{padding:0 14px;gap:8px}
   .gigante{display:none}
   .comparar{aspect-ratio:4/5;border-width:8px}
   .etapa{flex-direction:column;align-items:flex-start;gap:8px;padding:28px;min-height:280px}
@@ -187,6 +186,45 @@ footer{background:var(--madeira-bg);color:var(--creme);border-top:3px solid var(
 .anim .fundo{position:sticky;display:block;top:0;bottom:auto;height:100svh;margin-bottom:-100svh}
 .comparar{width:min(100%,108svh);margin:auto}
 @media(max-width:800px){.fundo{background:linear-gradient(rgba(29,59,44,.94),rgba(29,59,44,.68)),url("imagens/capa.jpg") center/cover}.comparar{width:100%}}
+
+/* ===== CELULAR E TABLET ===== */
+.carimbo i{display:block;margin-bottom:12px}
+.s2>*{min-width:0}
+.s2-ficha dd{text-align:right;min-width:0;overflow-wrap:anywhere}
+.comparar input{touch-action:pan-y}
+@media(max-width:800px),(max-height:560px){
+  .anim .hero{display:block;min-height:0;padding:0}
+  .anim .hero>.wrap,.hero .wrap{position:relative;top:auto;height:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:96px;padding-bottom:56px}
+  .fundo,.anim .fundo{position:absolute;inset:0;height:auto;margin:0}
+  .hero .foto svg{max-height:none;width:min(78%,320px)}
+  .gigante{display:none}
+  section{padding:72px 0}
+  .anim #projetos{padding:64px 0}
+  .anim #projetos .palco{position:static;height:auto;overflow:visible;display:block;padding:0}
+  .grade,.anim .grade{display:flex;width:auto;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding:0 24px 16px;-webkit-overflow-scrolling:touch}
+  .card,.card:nth-child(n),.anim .card,.anim .card:nth-child(n){flex:0 0 84%;width:auto;scroll-snap-align:start}
+  .thumb,.anim .thumb{height:clamp(200px,62vw,360px)}
+  .faixa{padding:12px 0;margin:-16px 0}
+  .faixa div{font-size:2rem}
+  .sobre{padding-top:88px}
+  .carimbo{grid-template-columns:minmax(0,1fr)}
+  .carimbo strong{font-size:clamp(.95rem,4.4vw,1.15rem)}
+  .anim .r{transform:translateY(40px)}
+  .anim .r.on{transform:none}
+}
+@media(max-height:560px){.etapa{position:static;margin-bottom:16px;min-height:0}}
+@media(max-width:600px){
+  .sobre .s2-ficha{rotate:0deg}
+  .s2-ficha dl div{flex-direction:column;gap:2px}
+  .s2-ficha dd{text-align:left}
+  .sobre .s2-card{border-radius:80px 80px 16px 16px}
+  .etapa{position:static;margin-bottom:16px;min-height:0}
+}
+@media(max-width:430px){
+  header .wrap{flex-direction:column;justify-content:center;gap:2px;height:72px}
+  nav{gap:6px;font-size:.8rem}nav a{padding:6px 8px}
+  .anim .hero>.wrap,.hero .wrap{padding-top:104px}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -282,7 +320,7 @@ footer{background:var(--madeira-bg);color:var(--creme);border-top:3px solid var(
         <div><dt>Cidade</dt><dd>Brasília-DF</dd></div>
         <div><dt>Atuação</dt><dd>Arquitetura e desenho</dd></div>
         <div><dt>Formação</dt><dd>Arquitetura - Universidade de Brasília (UnB)</dd></div>
-        <div><dt>Programas</dt><dd>Mestrando - Programa de Pós-Graduação em Estruturas e Construção Civil (PPECC - UnB)</dd></div>
+        <div><dt>Pós-graduação</dt><dd>Mestrando - Programa de Pós-Graduação em Estruturas e Construção Civil (PPECC - UnB)</dd></div>
       </dl>
     </div>
   </div>
@@ -361,24 +399,25 @@ if(animar){
   const obs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), {threshold:.15});
   document.querySelectorAll(".r").forEach(el => obs.observe(el));
   let sobra = 0;
+  const celular = matchMedia("(max-width:800px), (max-height:560px)");
   medir = () => {   // altura da seção = quanto os projetos precisam andar para o lado
-    sobra = Math.max(0, grade.scrollWidth - innerWidth);
-    sec.style.height = (innerHeight + sobra) + "px";
+    sobra = celular.matches ? 0 : Math.max(0, grade.scrollWidth - innerWidth);
+    sec.style.height = celular.matches ? "" : (innerHeight + sobra) + "px";
     quadro();
   };
   function quadro(){
     const y = scrollY, vh = innerHeight;
     $("#barra").style.transform = `scaleX(${lim(y/(document.body.scrollHeight-vh))})`;
     const p = lim(y/(hero.offsetHeight-vh));
-    desenho.style.transform = `translateY(${p*-20}px) scale(${1+p*(innerWidth<800?.05:.18)}) rotate(${p*-4}deg)`;
-    h1.style.transform = `translateX(${p*(innerWidth<800?0:60)}px)`;
+    desenho.style.transform = celular.matches ? "" : `translateY(${p*-20}px) scale(${1+p*(innerWidth<800?.05:.18)}) rotate(${p*-4}deg)`;
+    h1.style.transform = celular.matches ? "" : `translateX(${p*(innerWidth<800?0:60)}px)`;
     hero.style.backgroundPosition = `${y*.2}px ${y*.4}px`;
     const andou = Math.min(sobra, Math.max(0, -sec.getBoundingClientRect().top));
-    grade.style.transform = `translateX(${-andou}px)`;
+    grade.style.transform = celular.matches ? "" : `translateX(${-andou}px)`;
     grade.querySelectorAll("img").forEach(img => {
       const r = img.parentElement.getBoundingClientRect();
-      img.style.translate = `${(r.left + r.width/2 - innerWidth/2) * -.05}px 0`;
-      img.style.scale = 1.15;
+      img.style.translate = celular.matches ? "" : `${(r.left + r.width/2 - innerWidth/2) * -.05}px 0`;
+      img.style.scale = celular.matches ? "" : 1.15;
     });
     document.querySelectorAll(".faixa").forEach(f => {
       const d = f.firstElementChild, v = +f.dataset.v;
